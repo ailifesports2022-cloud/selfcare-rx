@@ -709,7 +709,28 @@
     {"no":179,"name":"ダウンドックトゥータッチ","cat":"CKC","purpose":"","url":"https://youtu.be/9qvGec-sfLg"},
     {"no":180,"name":"ゲットアップ","cat":"CKC","purpose":"","url":"https://youtu.be/X7amGF1qgY0"},
     {"no":181,"name":"タンデムMBスロー","cat":"CKC","purpose":"","url":"https://youtu.be/NH_FZDR--UE"},
-    {"no":182,"name":"スプリットMBスロー","cat":"CKC","purpose":"","url":"https://youtu.be/Yr7KTbkCmNc"}
+    {"no":182,"name":"スプリットMBスロー","cat":"CKC","purpose":"","url":"https://youtu.be/Yr7KTbkCmNc"},
+    {"no":183,"name":"1歩ラン","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/vEEbZjQNKig?si=J1TTG3DS-GJttocp"},
+    {"no":184,"name":"2歩ラン","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/8vqF53aDcLQ?si=0KGOf8LXz957VlT3"},
+    {"no":185,"name":"3歩ラン","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/5l7fPX5x5nw?si=5jp3EFHUGPbkXqkm"},
+    {"no":186,"name":"ランニングドリル","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/02T2u_nb7L4?si=6BukgGHeRxgNfhk8"},
+    {"no":187,"name":"ランニングドリル2歩","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/l_NhruCwPb4?si=v8ACjbRcwIXJLoVw"},
+    {"no":188,"name":"ランニングドリル3歩","cat":"ランニングドリル","purpose":"","url":"https://youtu.be/b9sPBbz0xIA?si=2JX2V7Md9f2vsMrB"},
+    {"no":189,"name":"イン・アウト","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/PyL8iVYH1F4?si=ybGMyeKIdYEwbo_t"},
+    {"no":190,"name":"イン・イン","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/dnkkeQbQJI0?si=75fvGyQbqHG0F8Z2"},
+    {"no":191,"name":"シングルホップ","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/u1gYcNQJde0?si=mAg40ajn2lFO0Ark"},
+    {"no":192,"name":"片足360°ジャンプ","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/dh7pt6CUBxM?si=TJSX1Zz6YKzvvcy5"},
+    {"no":193,"name":"インサイドホップ","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/d5KMcWAvL_Y?si=iz7vTjuxB-SqXo1Q"},
+    {"no":194,"name":"サイドホップ","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/y7rO8zX_4jI?si=xNm7xratZTBmmlwB"},
+    {"no":195,"name":"ワンステップジャンプ","cat":"ジャンプメニュー","purpose":"","url":"https://youtu.be/HfukAsM63nw?si=psOuD0XtIC7Efav1"},
+    {"no":196,"name":"バックラン","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/gGeXdLzknEI?si=0Rqx6rGr0fHkqSHy"},
+    {"no":197,"name":"シャッフル","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/x9nQBAOfpd8?si=C8SeH6RMJPSYr-LE"},
+    {"no":198,"name":"バックシャッフル","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/fNtV9y-n--4?si=Lzulzf1UyWE0Niga"},
+    {"no":199,"name":"サイドステップ","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/AG2iAzuelrw?si=GbUb6loyfuSmagPo"},
+    {"no":200,"name":"バックサイドステップ","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/QnLDAtj4DAg?si=PiCm03-fmOPgsvgG"},
+    {"no":201,"name":"クロスステップ","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/7sxzgWrXzBU?si=QY6SYNsRh1AmbRtG"},
+    {"no":202,"name":"バッククロスステップ","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/UdW8yxWNUUk?si=xfbsp20MnUwF7pu2"},
+    {"no":203,"name":"DFステップ","cat":"ラダーメニュー","purpose":"","url":"https://youtu.be/kyEY88KXVPU?si=4b42lm_IqydaMA1G"}
   ];
 
   var CATEGORY_ORDER = [
@@ -786,7 +807,7 @@
   function noLabel(n){ return "No." + pad2(n); }
   function ytThumb(url){
     var m = url.match(/(?:youtu\.be\/|v=|\/embed\/)([A-Za-z0-9_-]{11})/);
-    return m ? "https://img.youtube.com/vi/" + m[1] + "/mqdefault.jpg" : "";
+    return m ? "https://img.youtube.com/vi/" + m[1] + "/hqdefault.jpg" : "";
   }
   function qtyText(s){ return s.reps + s.unit + " × " + s.sets + "セット"; }
   function normalize(s){
