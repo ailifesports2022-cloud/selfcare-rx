@@ -91,8 +91,9 @@
 
   /* ---------- category nav ---------- */
   .cat-nav{
-    display:flex; gap:8px; overflow-x:auto; padding:0 0 12px; margin-bottom:4px;
+    display:flex; gap:8px; overflow-x:auto; padding:8px 0 12px; margin-bottom:4px;
     scrollbar-width:none; -ms-overflow-style:none;
+    position:sticky; top:0; z-index:10; background:var(--bg);
   }
   .cat-nav::-webkit-scrollbar{ display:none; }
   .cat-nav-btn{
@@ -1194,17 +1195,18 @@
       var groups = groupExercises(state.exercises);
       if (groups.length === 0){ nav.hidden = true; return; }
       nav.hidden = false;
-      nav.innerHTML = groups.map(function(g){
-        return '<button type="button" class="cat-nav-btn" data-cat="' + esc(g.cat) + '">' + esc(g.cat) + '</button>';
-      }).join("");
+      nav.innerHTML = '<button type="button" class="cat-nav-btn is-active" data-cat="">全て</button>' +
+        groups.map(function(g){
+          return '<button type="button" class="cat-nav-btn" data-cat="' + esc(g.cat) + '">' + esc(g.cat) + '</button>';
+        }).join("");
       nav.querySelectorAll(".cat-nav-btn").forEach(function(btn){
         btn.addEventListener("click", function(){
+          nav.querySelectorAll(".cat-nav-btn").forEach(function(b){ b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
           var catVal = btn.getAttribute("data-cat");
-          var section = findCatSection(catVal);
-          if (section && !section.hidden){
-            var top = section.getBoundingClientRect().top + window.scrollY - 12;
-            try{ window.scrollTo({ top:top, behavior:"smooth" }); }catch(e){ window.scrollTo(0, top); }
-          }
+          list.querySelectorAll(".cat-group").forEach(function(section){
+            section.hidden = !!(catVal && section.getAttribute("data-cat") !== catVal);
+          });
         });
       });
     }
