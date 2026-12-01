@@ -820,6 +820,10 @@
     return d.getFullYear() + "/" + pad2(d.getMonth()+1) + "/" + pad2(d.getDate()) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
   }
   function defaultUnitFor(purpose){ return (purpose === "伸ばす" || purpose === "緩める") ? "秒" : "回"; }
+  function defaultsFor(ex){
+    var isSec = (ex.cat === "リリース" || ex.cat === "ストレッチ");
+    return { unit: isSec ? "秒" : "回", reps: isSec ? 30 : DEFAULT_REPS };
+  }
   function categoryRank(cat){
     var key = CATEGORY_ALIAS[cat] || cat;
     return CATEGORY_ORDER.indexOf(key);
@@ -1195,7 +1199,9 @@
     }
 
     function rowHtml(ex){
-      var unit = defaultUnitFor(ex.purpose);
+      var defs = defaultsFor(ex);
+      var unit = defs.unit;
+      var reps = defs.reps;
       var id = "chk" + ex.no;
       var thumb = ytThumb(ex.url || "");
       var thumbHtml = thumb ? '<img class="ex-thumb" src="' + thumb + '" alt="" loading="lazy">' : '<div class="ex-thumb"></div>';
@@ -1210,7 +1216,7 @@
         '<a class="ex-eye" href="' + esc(ex.url) + '" target="_blank" rel="noopener noreferrer" title="動画を確認する" aria-label="' + esc(ex.name) + 'の動画を確認する">' + EYE_ICON + '</a>' +
         '<div class="ex-qty">' +
           '<label class="qty-field"><span>回数または秒数</span><span class="qty-line">' +
-            '<input type="number" class="qty-input qty-reps" inputmode="numeric" min="1" max="' + MAX_VALUE + '" value="' + DEFAULT_REPS + '">' +
+            '<input type="number" class="qty-input qty-reps" inputmode="numeric" min="1" max="' + MAX_VALUE + '" value="' + reps + '">' +
             '<select class="qty-unit" data-default="' + unit + '" aria-label="単位">' +
               '<option value="回"' + (unit === "回" ? " selected" : "") + '>回</option>' +
               '<option value="秒"' + (unit === "秒" ? " selected" : "") + '>秒</option>' +
