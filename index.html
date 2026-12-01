@@ -106,15 +106,24 @@
   .cat-nav-btn:hover{ border-color:var(--ink); background:var(--sunken); }
   .cat-nav-btn.is-active{ background:var(--accent); border-color:var(--accent); color:#fff; }
 
+  /* ---------- two-column layout ---------- */
+  .staff-layout{ display:flex; gap:20px; align-items:flex-start; }
+  .staff-main{ flex:1 1 0; min-width:0; }
+  .staff-aside{
+    width:260px; flex-shrink:0;
+    position:sticky; top:12px; max-height:calc(100vh - 24px); overflow-y:auto;
+  }
+
   /* ---------- selected panel ---------- */
   .selected-panel{
     border:1.5px solid var(--accent); border-radius:var(--radius);
-    padding:10px 12px; margin-bottom:14px; background:var(--accent-soft);
+    padding:10px 12px; background:var(--accent-soft);
   }
   .selected-panel-header{ display:flex; align-items:center; gap:8px; margin-bottom:8px; }
   .selected-panel-title{ font-size:13px; font-weight:700; color:var(--accent); }
   .selected-panel-count{ font-family:var(--font-mono); font-size:12px; color:var(--ink-soft); }
   .selected-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+  .sel-empty{ font-size:12px; color:var(--ink-faint); margin:0; }
   .sel-chip{
     display:inline-flex; align-items:center; gap:5px;
     padding:4px 10px 4px 8px; border-radius:999px;
@@ -125,6 +134,41 @@
   .sel-chip:hover{ opacity:0.85; }
   .sel-chip-no{ font-family:var(--font-mono); font-size:11px; opacity:0.85; }
   .sel-chip-x{ font-size:14px; line-height:1; opacity:0.7; margin-left:2px; }
+
+  /* ---------- mobile FAB + bottom sheet ---------- */
+  .sel-fab{
+    display:none; position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+    z-index:200; padding:12px 24px; border-radius:999px;
+    background:var(--accent); color:#fff; border:none;
+    font-size:15px; font-weight:700; font-family:var(--font-sans);
+    box-shadow:0 4px 16px rgba(0,0,0,0.18); cursor:pointer;
+    white-space:nowrap; -webkit-tap-highlight-color:transparent;
+  }
+  .sel-fab-count{ font-family:var(--font-mono); }
+  .sel-sheet-overlay{
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:300;
+  }
+  .sel-sheet{
+    display:none; position:fixed; bottom:0; left:0; right:0; z-index:400;
+    background:#fff; border-radius:16px 16px 0 0;
+    padding:16px 16px 32px; max-height:60vh; overflow-y:auto;
+    box-shadow:0 -4px 24px rgba(0,0,0,0.12);
+  }
+  .sel-sheet-header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+  .sel-sheet-title{ font-size:15px; font-weight:700; }
+  .sel-sheet-close{ background:none; border:none; font-size:20px; cursor:pointer; padding:4px; color:var(--ink); }
+  .sel-sheet-chips{ gap:8px; }
+
+  @media (max-width:680px){
+    .staff-layout{ flex-direction:column; }
+    .staff-aside{ display:none; }
+    .sel-fab{ display:block; }
+    .sel-sheet-overlay.is-open{ display:block; }
+    .sel-sheet.is-open{ display:block; }
+  }
+  @media (min-width:681px){
+    .sel-fab{ display:none !important; }
+  }
 
   /* ---------- template presets ---------- */
   .template-section{
@@ -364,14 +408,34 @@
     <div class="template-btns" id="templateBtns"></div>
   </section>
 
-  <input type="search" class="search-input" id="searchBox" placeholder="種目名で検索(例:ストレッチ、Patella)" aria-label="種目名で検索" autocomplete="off">
-  <nav id="catNav" class="cat-nav" aria-label="カテゴリへジャンプ" hidden></nav>
-  <div id="selectedPanel" class="selected-panel" hidden>
-    <div class="selected-panel-header"><span class="selected-panel-title">選択中</span><span id="selectedPanelCount" class="selected-panel-count">0件</span></div>
-    <div id="selectedChips" class="selected-chips"></div>
+  <div class="staff-layout">
+    <div class="staff-main">
+      <input type="search" class="search-input" id="searchBox" placeholder="種目名で検索(例:ストレッチ、Patella)" aria-label="種目名で検索" autocomplete="off">
+      <nav id="catNav" class="cat-nav" aria-label="カテゴリへジャンプ" hidden></nav>
+      <div id="checklist"></div>
+      <p class="no-hit" id="noHit" hidden>該当する種目がありません</p>
+    </div>
+    <aside class="staff-aside">
+      <div id="selectedPanel" class="selected-panel">
+        <div class="selected-panel-header"><span class="selected-panel-title">選択中</span><span id="selectedPanelCount" class="selected-panel-count">0件</span></div>
+        <div id="selectedChips" class="selected-chips"><p class="sel-empty">種目を選ぶとここに表示されます</p></div>
+      </div>
+    </aside>
   </div>
-  <div id="checklist"></div>
-  <p class="no-hit" id="noHit" hidden>該当する種目がありません</p>
+
+  <!-- スマホ用フローティングボタン -->
+  <button type="button" class="sel-fab" id="selFab" hidden>
+    選択中 <span class="sel-fab-count" id="selFabCount">0</span>件 ▲
+  </button>
+  <!-- スマホ用ボトムシート -->
+  <div class="sel-sheet-overlay" id="selSheetOverlay" hidden></div>
+  <div class="sel-sheet" id="selSheet" hidden>
+    <div class="sel-sheet-header">
+      <span class="sel-sheet-title">選択中の種目</span>
+      <button type="button" class="sel-sheet-close" id="selSheetClose">✕</button>
+    </div>
+    <div id="selSheetChips" class="selected-chips sel-sheet-chips"></div>
+  </div>
 
   <section id="resultPanel" hidden aria-live="polite">
     <h2 id="resultTitle">処方リンクを作成しました</h2>
@@ -1198,19 +1262,15 @@
     window.addEventListener("online", function(){ refreshNow(); });
     window.SelfCareRx.refresh = refreshNow;
 
-    function updateCount(){
-      var checked = list.querySelectorAll('input[type="checkbox"]:checked');
-      var n = checked.length;
-      selCount.textContent = n;
-      genBtn.disabled = (n === 0);
-      // 選択パネル更新
-      var panel = document.getElementById("selectedPanel");
-      var chips = document.getElementById("selectedChips");
-      var countEl = document.getElementById("selectedPanelCount");
-      if (!panel || !chips) return;
-      panel.hidden = (n === 0);
-      countEl.textContent = n + "件";
-      chips.innerHTML = "";
+    function makeChips(checked, container){
+      container.innerHTML = "";
+      if (checked.length === 0){
+        var em = document.createElement("p");
+        em.className = "sel-empty";
+        em.textContent = "種目を選ぶとここに表示されます";
+        container.appendChild(em);
+        return;
+      }
       checked.forEach(function(chk){
         var row = chk.closest(".ex-row");
         if (!row) return;
@@ -1227,9 +1287,59 @@
           row.classList.remove("is-checked");
           updateCount();
         });
-        chips.appendChild(chip);
+        container.appendChild(chip);
       });
     }
+
+    function updateCount(){
+      var checked = Array.prototype.slice.call(list.querySelectorAll('input[type="checkbox"]:checked'));
+      var n = checked.length;
+      selCount.textContent = n;
+      genBtn.disabled = (n === 0);
+      // デスクトップ側パネル
+      var panel = document.getElementById("selectedPanel");
+      var chips = document.getElementById("selectedChips");
+      var countEl = document.getElementById("selectedPanelCount");
+      if (panel && chips){
+        countEl.textContent = n + "件";
+        makeChips(checked, chips);
+      }
+      // モバイルFAB
+      var fab = document.getElementById("selFab");
+      var fabCount = document.getElementById("selFabCount");
+      if (fab){
+        fab.hidden = (n === 0);
+        if (fabCount) fabCount.textContent = n;
+      }
+      // ボトムシートも開いていたら更新
+      var sheetChips = document.getElementById("selSheetChips");
+      if (sheetChips){ makeChips(checked, sheetChips); }
+    }
+
+    // モバイル: FAB → ボトムシート開閉
+    (function(){
+      var fab = document.getElementById("selFab");
+      var sheet = document.getElementById("selSheet");
+      var overlay = document.getElementById("selSheetOverlay");
+      var closeBtn = document.getElementById("selSheetClose");
+      function openSheet(){
+        if (!sheet || !overlay) return;
+        sheet.classList.add("is-open");
+        overlay.classList.add("is-open");
+        sheet.hidden = false;
+        overlay.hidden = false;
+      }
+      function closeSheet(){
+        if (!sheet || !overlay) return;
+        sheet.classList.remove("is-open");
+        overlay.classList.remove("is-open");
+        sheet.hidden = true;
+        overlay.hidden = true;
+      }
+      if (fab) fab.addEventListener("click", openSheet);
+      if (closeBtn) closeBtn.addEventListener("click", closeSheet);
+      if (overlay) overlay.addEventListener("click", closeSheet);
+    })();
 
     list.addEventListener("change", function(e){
       var t = e.target;
