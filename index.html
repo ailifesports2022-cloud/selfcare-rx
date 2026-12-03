@@ -170,26 +170,64 @@
     .sel-fab{ display:none !important; }
   }
 
+  /* ---------- mobile category select ---------- */
+  .cat-select{
+    width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:var(--radius);
+    background:#fff; font-size:15px; font-family:var(--font-sans); color:var(--ink);
+    appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 12px center;
+    cursor:pointer; margin-bottom:8px;
+  }
+  @media (min-width:681px){ .cat-select{ display:none !important; } }
+  @media (max-width:680px){ .cat-nav{ display:none !important; } }
+
   /* ---------- template presets ---------- */
   .template-section{
     border:1.5px solid var(--accent-soft); border-radius:var(--radius);
     padding:14px 16px 12px; margin-bottom:20px; background:var(--accent-soft);
   }
-  .template-section-label{
+  .tpl-panels{ display:flex; gap:16px; flex-wrap:wrap; }
+  .tpl-panel{ flex:1 1 200px; min-width:0; }
+  .tpl-panel-label{
     font-size:12px; font-weight:700; color:var(--accent); letter-spacing:.06em;
-    text-transform:uppercase; margin:0 0 10px; display:block;
+    text-transform:uppercase; margin:0 0 6px; display:block;
   }
-  .template-btns{
-    display:flex; gap:8px; flex-wrap:wrap;
+  .tpl-select{
+    width:100%; padding:8px 32px 8px 12px; border:1.5px solid var(--accent);
+    border-radius:var(--radius); background:#fff; font-size:14px;
+    font-family:var(--font-sans); color:var(--ink); cursor:pointer;
+    appearance:none; -webkit-appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:right 10px center;
   }
-  .template-btn{
-    min-height:36px; padding:0 14px;
-    border:1.5px solid var(--accent); border-radius:999px;
-    font-size:13px; font-weight:700; font-family:var(--font-sans);
-    color:var(--accent); background:#fff; cursor:pointer; white-space:nowrap;
-    -webkit-tap-highlight-color:transparent; transition:background .12s, color .12s;
+  .tpl-multi-wrap{ position:relative; }
+  .tpl-multi-trigger{
+    width:100%; padding:8px 12px; border:1.5px solid var(--accent);
+    border-radius:var(--radius); background:#fff; font-size:14px;
+    font-family:var(--font-sans); color:var(--ink); cursor:pointer;
+    text-align:left; -webkit-tap-highlight-color:transparent;
   }
-  .template-btn:hover{ background:var(--accent); color:#fff; }
+  .tpl-multi-trigger.has-sel{ background:var(--accent); color:#fff; border-color:var(--accent); }
+  .tpl-multi-panel{
+    position:absolute; top:calc(100% + 4px); left:0; right:0; z-index:50;
+    background:#fff; border:1.5px solid var(--accent); border-radius:var(--radius);
+    padding:8px; box-shadow:0 4px 16px rgba(0,0,0,.12); max-height:280px; overflow-y:auto;
+  }
+  .tpl-multi-item{
+    display:flex; align-items:center; gap:8px;
+    padding:7px 8px; border-radius:6px; cursor:pointer; font-size:14px;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tpl-multi-item:hover{ background:var(--sunken); }
+  .tpl-multi-item input[type="checkbox"]{ width:16px; height:16px; accent-color:var(--accent); flex-shrink:0; }
+  .tpl-apply-btn{
+    width:100%; margin-top:8px; padding:8px; border:none; border-radius:6px;
+    background:var(--accent); color:#fff; font-size:14px; font-weight:700;
+    font-family:var(--font-sans); cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tpl-apply-btn:hover{ opacity:.85; }
 
   /* ---------- category groups ---------- */
   .cat-group{ margin-bottom:22px; }
@@ -404,13 +442,30 @@
   </header>
 
   <section class="template-section" id="templateSection">
-    <span class="template-section-label">テンプレートセット</span>
-    <div class="template-btns" id="templateBtns"></div>
+    <div class="tpl-panels">
+      <div class="tpl-panel">
+        <span class="tpl-panel-label">疾患別</span>
+        <select id="diseaseSelect" class="tpl-select">
+          <option value="">選択してください</option>
+        </select>
+      </div>
+      <div class="tpl-panel">
+        <span class="tpl-panel-label">トレーニング</span>
+        <div class="tpl-multi-wrap">
+          <button type="button" class="tpl-multi-trigger" id="trainingTrigger">選択する ▾</button>
+          <div class="tpl-multi-panel" id="trainingPanel" hidden>
+            <div id="trainingCheckboxes"></div>
+            <button type="button" class="tpl-apply-btn" id="trainingApplyBtn">適用する</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="staff-layout">
     <div class="staff-main">
       <input type="search" class="search-input" id="searchBox" placeholder="種目名で検索(例:ストレッチ、Patella)" aria-label="種目名で検索" autocomplete="off">
+      <select id="catSelect" class="cat-select" hidden></select>
       <nav id="catNav" class="cat-nav" aria-label="カテゴリへジャンプ" hidden></nav>
       <div id="checklist"></div>
       <p class="no-hit" id="noHit" hidden>該当する種目がありません</p>
@@ -738,18 +793,20 @@
     "急性期",
     "足関節","膝関節","股関節",
     "体幹","肩",
-    "CKC"
+    "CKC",
+    "ランニングドリル","ジャンプメニュー","ラダーメニュー"
   ];
   var CATEGORY_ALIAS = {};
 
-  var TEMPLATE_PRESETS = [
-    { label:"足関節捻挫急性期", items:[
+  // 疾患別テンプレート
+  var DISEASE_PRESETS = [
+    { label:"足関節急性期", items:[
       {no:10,reps:30,sets:2,unit:"秒"},{no:11,reps:30,sets:2,unit:"秒"},
       {no:13,reps:30,sets:2,unit:"秒"},{no:14,reps:30,sets:2,unit:"秒"},
       {no:79,reps:10,sets:2,unit:"回"},{no:80,reps:10,sets:2,unit:"回"},
       {no:81,reps:10,sets:2,unit:"回"}
     ]},
-    { label:"足関節捻挫亜急性期", items:[
+    { label:"足関節亜急性期", items:[
       {no:10,reps:30,sets:2,unit:"秒"},{no:14,reps:30,sets:2,unit:"秒"},
       {no:43,reps:30,sets:2,unit:"秒"},{no:44,reps:30,sets:2,unit:"秒"},
       {no:79,reps:10,sets:2,unit:"回"},{no:80,reps:10,sets:2,unit:"回"},
@@ -757,13 +814,32 @@
       {no:82,reps:10,sets:3,unit:"回"},{no:83,reps:10,sets:3,unit:"回"},
       {no:84,reps:10,sets:3,unit:"回"}
     ]},
-    { label:"足関節捻挫慢性期", items:[
+    { label:"足関節慢性期", items:[
       {no:82,reps:15,sets:3,unit:"回"},{no:83,reps:15,sets:3,unit:"回"},
       {no:84,reps:15,sets:3,unit:"回"},{no:86,reps:15,sets:3,unit:"回"},
       {no:87,reps:15,sets:3,unit:"回"},{no:89,reps:10,sets:3,unit:"回"},
       {no:90,reps:10,sets:3,unit:"回"},{no:127,reps:10,sets:3,unit:"回"},
       {no:129,reps:30,sets:3,unit:"秒"}
     ]},
+    { label:"足底筋膜炎", items:[] },
+    { label:"アキレス腱炎", items:[] },
+    { label:"アキレス腱断裂 0-3ヶ月", items:[] },
+    { label:"アキレス腱断裂 4ヶ月以降", items:[] },
+    { label:"シンスプリント", items:[] },
+    { label:"下腿肉離れ", items:[] },
+    { label:"前十字靭帯 術前", items:[] },
+    { label:"前十字靭帯 術後0-2ヶ月", items:[
+      {no:65,reps:30,sets:2,unit:"秒"},{no:66,reps:10,sets:2,unit:"回"},
+      {no:67,reps:30,sets:2,unit:"秒"},{no:68,reps:30,sets:2,unit:"秒"},
+      {no:96,reps:10,sets:3,unit:"回"},{no:97,reps:10,sets:3,unit:"回"},
+      {no:99,reps:10,sets:3,unit:"回"},{no:104,reps:10,sets:3,unit:"回"},
+      {no:120,reps:10,sets:2,unit:"回"},{no:124,reps:10,sets:2,unit:"回"}
+    ]},
+    { label:"前十字靭帯 術後3-4ヶ月", items:[] },
+    { label:"前十字靭帯 術後4-6ヶ月", items:[] },
+    { label:"前十字靭帯 術後6ヶ月以降", items:[] },
+    { label:"大腿部肉離れ", items:[] },
+    { label:"グローインペイン", items:[] },
     { label:"腰痛", items:[
       {no:1,reps:30,sets:2,unit:"秒"},{no:33,reps:30,sets:2,unit:"秒"},
       {no:59,reps:10,sets:2,unit:"回"},{no:120,reps:10,sets:2,unit:"回"},
@@ -771,13 +847,41 @@
       {no:127,reps:10,sets:3,unit:"回"},{no:128,reps:30,sets:3,unit:"秒"},
       {no:129,reps:30,sets:3,unit:"秒"}
     ]},
-    { label:"前十字靭帯術後1ヶ月以内", items:[
-      {no:65,reps:30,sets:2,unit:"秒"},{no:66,reps:10,sets:2,unit:"回"},
-      {no:67,reps:30,sets:2,unit:"秒"},{no:68,reps:30,sets:2,unit:"秒"},
-      {no:96,reps:10,sets:3,unit:"回"},{no:97,reps:10,sets:3,unit:"回"},
-      {no:99,reps:10,sets:3,unit:"回"},{no:104,reps:10,sets:3,unit:"回"},
-      {no:120,reps:10,sets:2,unit:"回"},{no:124,reps:10,sets:2,unit:"回"}
+    { label:"腰椎分離症", items:[] },
+    { label:"投球障害肩・肘", items:[] },
+    { label:"肩関節脱臼", items:[] }
+  ];
+
+  // トレーニングテンプレート（複数選択可）
+  var TRAINING_PRESETS = [
+    { label:"患部外トレーニング", items:[] },
+    { label:"バランストレーニング", items:[] },
+    { label:"ジャンプトレーニング", items:[
+      {no:189,reps:10,sets:3,unit:"回"},{no:190,reps:10,sets:3,unit:"回"},
+      {no:191,reps:10,sets:3,unit:"回"},{no:192,reps:5,sets:3,unit:"回"},
+      {no:193,reps:10,sets:3,unit:"回"},{no:194,reps:10,sets:3,unit:"回"},
+      {no:195,reps:10,sets:3,unit:"回"}
     ]},
+    { label:"ランニングメニュー", items:[
+      {no:183,reps:10,sets:3,unit:"回"},{no:184,reps:10,sets:3,unit:"回"},
+      {no:185,reps:10,sets:3,unit:"回"},{no:186,reps:10,sets:3,unit:"回"}
+    ]},
+    { label:"アジリティメニュー", items:[
+      {no:196,reps:10,sets:3,unit:"回"},{no:197,reps:10,sets:3,unit:"回"},
+      {no:198,reps:10,sets:3,unit:"回"},{no:199,reps:10,sets:3,unit:"回"},
+      {no:200,reps:10,sets:3,unit:"回"},{no:201,reps:10,sets:3,unit:"回"},
+      {no:202,reps:10,sets:3,unit:"回"},{no:203,reps:10,sets:3,unit:"回"}
+    ]},
+    { label:"脊柱可動域改善", items:[] },
+    { label:"股関節可動域改善", items:[] },
+    { label:"足関節可動域改善", items:[] },
+    { label:"足底感覚改善", items:[] },
+    { label:"ランニングフォーム改善", items:[
+      {no:183,reps:10,sets:3,unit:"回"},{no:184,reps:10,sets:3,unit:"回"},
+      {no:185,reps:10,sets:3,unit:"回"},{no:186,reps:10,sets:3,unit:"回"},
+      {no:187,reps:10,sets:3,unit:"回"},{no:188,reps:10,sets:3,unit:"回"}
+    ]},
+    { label:"術後患部外トレーニング", items:[] },
     { label:"体幹トレーニング", items:[
       {no:120,reps:10,sets:2,unit:"回"},{no:121,reps:10,sets:2,unit:"回"},
       {no:122,reps:10,sets:2,unit:"回"},{no:124,reps:10,sets:3,unit:"回"},
@@ -1376,27 +1480,51 @@
       }
     });
 
-    // カテゴリナビ: カテゴリのセクションへジャンプするボタン群を描画する
+    // カテゴリフィルター共通処理
+    function applyCatFilter(catVal){
+      var nav = document.getElementById("catNav");
+      var sel = document.getElementById("catSelect");
+      if (nav){
+        nav.querySelectorAll(".cat-nav-btn").forEach(function(b){ b.classList.remove("is-active"); });
+        nav.querySelectorAll('.cat-nav-btn[data-cat="' + catVal + '"]').forEach(function(b){ b.classList.add("is-active"); });
+      }
+      if (sel && sel.value !== catVal) sel.value = catVal;
+      list.querySelectorAll(".cat-group").forEach(function(section){
+        section.hidden = !!(catVal && section.getAttribute("data-cat") !== catVal);
+      });
+    }
+
+    // カテゴリナビ: デスクトップボタン + モバイルセレクト
     function renderCatNav(){
       var nav = document.getElementById("catNav");
+      var sel = document.getElementById("catSelect");
       if (!nav) return;
       var groups = groupExercises(state.exercises);
-      if (groups.length === 0){ nav.hidden = true; return; }
+      if (groups.length === 0){ nav.hidden = true; if (sel) sel.hidden = true; return; }
       nav.hidden = false;
+
+      // デスクトップ用ボタン
       nav.innerHTML = '<button type="button" class="cat-nav-btn is-active" data-cat="">全て</button>' +
         groups.map(function(g){
           return '<button type="button" class="cat-nav-btn" data-cat="' + esc(g.cat) + '">' + esc(g.cat) + '</button>';
         }).join("");
       nav.querySelectorAll(".cat-nav-btn").forEach(function(btn){
         btn.addEventListener("click", function(){
-          nav.querySelectorAll(".cat-nav-btn").forEach(function(b){ b.classList.remove("is-active"); });
-          btn.classList.add("is-active");
-          var catVal = btn.getAttribute("data-cat");
-          list.querySelectorAll(".cat-group").forEach(function(section){
-            section.hidden = !!(catVal && section.getAttribute("data-cat") !== catVal);
-          });
+          applyCatFilter(btn.getAttribute("data-cat"));
         });
       });
+
+      // モバイル用 select
+      if (sel){
+        sel.innerHTML = '<option value="">全て</option>' +
+          groups.map(function(g){
+            return '<option value="' + esc(g.cat) + '">' + esc(g.cat) + '</option>';
+          }).join("");
+        sel.hidden = false;
+        sel.addEventListener("change", function(){
+          applyCatFilter(sel.value);
+        });
+      }
     }
 
     // data-cat 属性でカテゴリセクションを検索する
@@ -1504,18 +1632,82 @@
     });
     updateMsgCount();
 
-    // テンプレートセットボタンを描画する
-    function renderTemplateButtons(){
-      var btns = document.getElementById("templateBtns");
-      if (!btns) return;
-      btns.innerHTML = TEMPLATE_PRESETS.map(function(preset, idx){
-        return '<button type="button" class="template-btn" data-preset="' + idx + '">' + esc(preset.label) + '</button>';
-      }).join("");
-      btns.querySelectorAll(".template-btn").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var idx = parseInt(btn.getAttribute("data-preset"), 10);
-          applyTemplate(TEMPLATE_PRESETS[idx]);
+    // 疾患別セレクト + トレーニングチェックボックスを描画する
+    function renderTemplatePanels(){
+      // 疾患別 select
+      var diseaseSelect = document.getElementById("diseaseSelect");
+      if (diseaseSelect){
+        DISEASE_PRESETS.forEach(function(preset, idx){
+          var opt = document.createElement("option");
+          opt.value = idx;
+          opt.textContent = preset.label;
+          if (preset.items.length === 0) opt.style.color = "#aaa";
+          diseaseSelect.appendChild(opt);
         });
+        diseaseSelect.addEventListener("change", function(){
+          if (diseaseSelect.value === "") return;
+          var preset = DISEASE_PRESETS[parseInt(diseaseSelect.value, 10)];
+          if (preset && preset.items.length > 0) applyTemplate(preset);
+          diseaseSelect.value = "";
+        });
+      }
+
+      // トレーニング multi-select
+      var trigger = document.getElementById("trainingTrigger");
+      var panel = document.getElementById("trainingPanel");
+      var cbWrap = document.getElementById("trainingCheckboxes");
+      var applyBtn = document.getElementById("trainingApplyBtn");
+      if (!trigger || !panel || !cbWrap) return;
+
+      TRAINING_PRESETS.forEach(function(preset, idx){
+        var label = document.createElement("label");
+        label.className = "tpl-multi-item";
+        var cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.dataset.idx = idx;
+        if (preset.items.length === 0) cb.disabled = true;
+        label.appendChild(cb);
+        var span = document.createElement("span");
+        span.textContent = preset.label + (preset.items.length === 0 ? " (準備中)" : "");
+        label.appendChild(span);
+        cbWrap.appendChild(label);
+      });
+
+      trigger.addEventListener("click", function(e){
+        e.stopPropagation();
+        panel.hidden = !panel.hidden;
+      });
+      document.addEventListener("click", function(e){
+        if (!panel.hidden && !panel.contains(e.target) && e.target !== trigger){
+          panel.hidden = true;
+        }
+      });
+
+      function updateTriggerLabel(){
+        var checked = cbWrap.querySelectorAll('input[type="checkbox"]:checked');
+        if (checked.length === 0){
+          trigger.textContent = "選択する ▾";
+          trigger.classList.remove("has-sel");
+        } else {
+          trigger.textContent = checked.length + "件選択中 ▾";
+          trigger.classList.add("has-sel");
+        }
+      }
+      cbWrap.addEventListener("change", updateTriggerLabel);
+
+      applyBtn.addEventListener("click", function(){
+        var checked = cbWrap.querySelectorAll('input[type="checkbox"]:checked');
+        if (checked.length === 0) return;
+        var merged = [];
+        var seen = {};
+        checked.forEach(function(cb){
+          var preset = TRAINING_PRESETS[parseInt(cb.dataset.idx, 10)];
+          preset.items.forEach(function(item){
+            if (!seen[item.no]){ seen[item.no] = true; merged.push(item); }
+          });
+        });
+        applyTemplate({ items: merged });
+        panel.hidden = true;
       });
     }
 
@@ -1554,7 +1746,7 @@
       try { window.scrollTo({ top: 0, behavior:"smooth" }); } catch(e){ window.scrollTo(0, 0); }
     }
 
-    renderTemplateButtons();
+    renderTemplatePanels();
 
     document.getElementById("localNote").hidden = !!linkBase();
     renderStatus();
