@@ -854,8 +854,20 @@
 
   // トレーニングテンプレート（複数選択可）
   var TRAINING_PRESETS = [
-    { label:"患部外トレーニング", items:[] },
-    { label:"バランストレーニング", items:[] },
+    { label:"患部外トレーニング", items:[
+      {no:124,reps:10,sets:3,unit:"回"},{no:129,reps:30,sets:3,unit:"秒"},
+      {no:111,reps:10,sets:3,unit:"回"},{no:109,reps:10,sets:3,unit:"回"},
+      {no:150,reps:10,sets:3,unit:"回"},{no:151,reps:10,sets:3,unit:"回"},
+      {no:148,reps:10,sets:3,unit:"回"},{no:149,reps:10,sets:3,unit:"回"},
+      {no:159,reps:10,sets:3,unit:"回"}
+    ]},
+    { label:"バランストレーニング", items:[
+      {no:157,reps:10,sets:3,unit:"回"},{no:158,reps:10,sets:3,unit:"回"},
+      {no:89,reps:10,sets:3,unit:"回"},{no:90,reps:10,sets:3,unit:"回"},
+      {no:91,reps:10,sets:3,unit:"回"},{no:92,reps:10,sets:3,unit:"回"},
+      {no:93,reps:10,sets:3,unit:"回"},{no:95,reps:10,sets:3,unit:"回"},
+      {no:181,reps:10,sets:3,unit:"回"},{no:182,reps:10,sets:3,unit:"回"}
+    ]},
     { label:"ジャンプトレーニング", items:[
       {no:189,reps:10,sets:3,unit:"回"},{no:190,reps:10,sets:3,unit:"回"},
       {no:191,reps:10,sets:3,unit:"回"},{no:192,reps:5,sets:3,unit:"回"},
@@ -872,16 +884,44 @@
       {no:200,reps:10,sets:3,unit:"回"},{no:201,reps:10,sets:3,unit:"回"},
       {no:202,reps:10,sets:3,unit:"回"},{no:203,reps:10,sets:3,unit:"回"}
     ]},
-    { label:"脊柱可動域改善", items:[] },
-    { label:"股関節可動域改善", items:[] },
-    { label:"足関節可動域改善", items:[] },
+    { label:"脊柱可動域改善", items:[
+      {no:17,reps:30,sets:2,unit:"秒"},{no:20,reps:30,sets:2,unit:"秒"},
+      {no:30,reps:30,sets:2,unit:"秒"},{no:31,reps:30,sets:2,unit:"秒"},
+      {no:33,reps:30,sets:2,unit:"秒"},{no:64,reps:10,sets:2,unit:"回"},
+      {no:42,reps:10,sets:2,unit:"回"},{no:53,reps:10,sets:2,unit:"回"},
+      {no:56,reps:10,sets:2,unit:"回"},{no:59,reps:10,sets:2,unit:"回"},
+      {no:58,reps:10,sets:2,unit:"回"}
+    ]},
+    { label:"股関節可動域改善", items:[
+      {no:3,reps:30,sets:2,unit:"秒"},{no:6,reps:30,sets:2,unit:"秒"},
+      {no:9,reps:30,sets:2,unit:"秒"},{no:50,reps:10,sets:2,unit:"回"},
+      {no:51,reps:10,sets:2,unit:"回"},{no:35,reps:30,sets:2,unit:"秒"},
+      {no:37,reps:30,sets:2,unit:"秒"},{no:39,reps:30,sets:2,unit:"秒"},
+      {no:54,reps:10,sets:2,unit:"回"},{no:61,reps:10,sets:2,unit:"回"},
+      {no:60,reps:10,sets:2,unit:"回"}
+    ]},
+    { label:"足関節可動域改善", items:[
+      {no:12,reps:30,sets:2,unit:"秒"},{no:13,reps:30,sets:2,unit:"秒"},
+      {no:14,reps:30,sets:2,unit:"秒"},{no:16,reps:30,sets:2,unit:"秒"},
+      {no:45,reps:10,sets:2,unit:"回"},{no:43,reps:10,sets:2,unit:"回"},
+      {no:80,reps:10,sets:2,unit:"回"}
+    ]},
     { label:"足底感覚改善", items:[] },
     { label:"ランニングフォーム改善", items:[
       {no:183,reps:10,sets:3,unit:"回"},{no:184,reps:10,sets:3,unit:"回"},
       {no:185,reps:10,sets:3,unit:"回"},{no:186,reps:10,sets:3,unit:"回"},
       {no:187,reps:10,sets:3,unit:"回"},{no:188,reps:10,sets:3,unit:"回"}
     ]},
-    { label:"術後患部外トレーニング", items:[] },
+    { label:"術後患部外トレーニング", items:[
+      {no:69,reps:10,sets:3,unit:"回"},{no:70,reps:10,sets:3,unit:"回"},
+      {no:71,reps:10,sets:3,unit:"回"},{no:25,reps:30,sets:2,unit:"秒"},
+      {no:26,reps:30,sets:2,unit:"秒"},{no:64,reps:10,sets:2,unit:"回"},
+      {no:134,reps:10,sets:3,unit:"回"},{no:104,reps:10,sets:3,unit:"回"},
+      {no:106,reps:10,sets:3,unit:"回"},{no:107,reps:10,sets:3,unit:"回"},
+      {no:108,reps:10,sets:3,unit:"回"},{no:143,reps:10,sets:3,unit:"回"},
+      {no:111,reps:10,sets:3,unit:"回"},{no:113,reps:10,sets:3,unit:"回"},
+      {no:129,reps:30,sets:3,unit:"秒"}
+    ]},
     { label:"体幹トレーニング", items:[
       {no:120,reps:10,sets:2,unit:"回"},{no:121,reps:10,sets:2,unit:"回"},
       {no:122,reps:10,sets:2,unit:"回"},{no:124,reps:10,sets:3,unit:"回"},
@@ -1317,7 +1357,7 @@
           '<span class="ex-tag">' + esc(ex.cat) + '</span>' +
         '</label>' +
         thumbHtml +
-        '<a class="ex-eye" href="' + esc(ex.url) + '" target="_blank" rel="noopener noreferrer" title="動画を確認する" aria-label="' + esc(ex.name) + 'の動画を確認する">' + EYE_ICON + '</a>' +
+        '<a class="ex-eye" href="' + esc(ex.url) + '" target="_blank" rel="noopener noreferrer" title="動画を確認する" aria-label="' + esc(ex.name) + 'の動画を確認する">' + PLAY_ICON + '</a>' +
         '<div class="ex-qty">' +
           '<label class="qty-field"><span>回数または秒数</span><span class="qty-line">' +
             '<input type="number" class="qty-input qty-reps" inputmode="numeric" min="1" max="' + MAX_VALUE + '" value="' + reps + '">' +
